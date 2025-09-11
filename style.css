@@ -1,0 +1,200 @@
+/* Reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Colors */
+:root{
+    --main-color: #35424a;
+    --screen-color: #1B1F2B;
+    --numbers-color: #a3b86c;
+    --operations-color:#FFBD29;
+    --mode-color: #FF8B8B;
+    --screen-text: #FFFFFF;
+    --buttons-text: #000000;
+}
+/*Format text*/
+:root{
+    --text-size: 30px;
+    --text-size-tips: 25px;
+    --text-weight: 600;
+   
+}
+body{
+   background-color: #f6f2e9;
+}
+main{
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    min-height: 100vh;      
+    margin: 0;
+}
+
+#title-calculator{
+    text-align: center;
+    font-weight: bold;
+    font-size: clamp(1.5rem, 5vw, 3.5rem);
+    font-family: 'Courier New', Courier, monospace;
+    margin-top: 2rem;
+    color: var(--mode-color);
+    border-color: #0F111B;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+    
+}
+#calculator-container{
+    background-color: var(--main-color);
+    margin: 5rem;
+    padding-bottom: 2rem;
+    justify-content: center;
+    border-radius: 25px;
+    width: 35rem;
+    margin-top: 0;
+    
+    /* Neon border */
+    border: 2px solid var(--mode-color); 
+    box-shadow: 
+        0 0 5px var(--mode-color),
+        0 0 10px var(--mode-color),
+        0 0 20px var(--mode-color),
+        0 0 40px var(--mode-color);
+}
+#display-container{
+    height: 12rem;
+    background-color: var(--screen-color);
+    color: var(--screen-text);
+    font-size: 2.5rem;
+    text-align: right;
+    display: block;
+    padding: 2%;
+    border-radius: 30px;
+    font-family: 'Roboto Mono', monospace;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1);
+}
+#calculator-Keyboards{
+    display: grid;
+    margin-top: 2rem;
+    grid-template-columns: auto 1fr;
+    column-gap: 2rem;
+    width: 100%;
+    align-items: start;
+  
+    
+}
+#keyboard-container{
+    grid-column: 2; 
+    display:grid;
+    grid-template-columns: repeat(4, 3.125rem);
+    grid-auto-rows: 3.125rem;
+    gap: 0.7rem;
+    max-width: 300px;
+    margin: 0 auto;
+    margin-left: 3rem;
+    margin-right: 0rem;
+}
+
+#tips-container{
+    grid-column: 3;
+     display: grid ;
+    grid-template-columns: repeat(2, 3.75rem);
+    grid-auto-rows: 3.125rem;
+    gap: 0.7rem;
+    max-width: 300px;
+    margin: 0 auto;
+   padding-left: 0;
+   margin-right: 2rem;
+    justify-content: center;
+   padding-right: 0.5rem;
+}
+ .btn-mode, .btn-number, .btn-operator, .btn-tip {
+    border-radius: 8px;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1); /* efecto de relieve interno */
+}
+.btn-large{
+    grid-column: span 2;
+    
+}
+.btn-mode{
+    background-color: var(--mode-color);
+    border-color: var(--mode-color);
+    font-size: var(--text-size); 
+    font-weight:var(--text-weight);
+    
+}
+.btn-operator{
+    background-color: var(--operations-color);
+    border-color: var(--operations-color);
+    font-size: var(--text-size); 
+    font-weight:var(--text-weight);
+}
+.btn-number{
+    background-color: var(--numbers-color);
+    border-color: var(--numbers-color);
+    font-size: var(--text-size); 
+    font-weight:var(--text-weight);
+}
+.btn-tip{
+    background-color: var(--operations-color);
+    border-color: var(--operations-color);
+    font-size: var(--text-size-tips); 
+    font-weight:var(--text-weight);
+}
+.btn-mode,
+.btn-operator,
+.btn-number,
+.btn-tip{
+    border-radius: 10px;
+}
+button {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/*! Responsive */
+
+    @media (max-width: 768px) {
+        #calculator-container {
+        width: 95%;
+        margin: 2rem auto;
+        border-radius: 15px;
+        }
+    
+        #keyboard-container {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        }
+    
+        #tips-container {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 1rem auto;
+        }
+    
+        #title-calculator {
+        font-size: 2rem;
+        }
+    }
+    
+
+    @media (max-width: 480px) {
+        #calculator-container {
+        padding: 1rem;
+        width: 100%;
+        margin: 1rem;
+        }
+    
+        #keyboard-container {
+        grid-template-columns: repeat(4, minmax(2.5rem, 1fr));
+        gap: 8px;
+        }
+    
+        #title-calculator {
+        font-size: 1.5rem;
+        }
+    }
+    

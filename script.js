@@ -127,24 +127,24 @@ function updateTipData (currentValue, tipPercentage){
 
 //! Create buttons:
 const buttons = [
-    { label: "C", value:0, type: "operator", class: "btn-large" },
-    { label: "%", value:"%", type: "operator" },
-    { label: "÷", value:"÷", type: "operator" },
-    { label: "7", value:7, type: "number" },
-    { label: "8", value:8, type: "number"}, 
-    { label: "9", value:9, type: "number"},
-    { label: "x", value:"x", type: "operator" },
-    { label: "4", value:4, type: "number"},
-    { label: "5", value:5, type: "number"},
-    { label: "6", value:6, type: "number"},
-    { label: "-", value:"-", type: "operator"},
-    { label: "1", value:1, type: "number"},
-    { label: "2", value:2, type: "number"},
-    { label: "3", value:3, type: "number"},
-    { label: "+", value:"+", type: "operator"},
-    { label: "0", value:0, type: "number", class: "btn-large"},
-    { label: ".", value:".", type: "number"},
-    { label: "=", value:"=", type: "number", class: "btn-equal" },
+    { label: "C", value:0, type: "operator", class:[ "btn-large",  "btn-mode"] },
+    { label: "%", value:"%", type: "operator", class: ["btn-operator"] },
+    { label: "÷", value:"÷", type: "operator", class: ["btn-operator"] },
+    { label: "7", value:7, type: "number", class: ["btn-number"] },
+    { label: "8", value:8, type: "number", class: ["btn-number"]}, 
+    { label: "9", value:9, type: "number", class:[ "btn-number"]},
+    { label: "x", value:"x", type: "operator", class: ["btn-operator"] },
+    { label: "4", value:4, type: "number", class: ["btn-number"]},
+    { label: "5", value:5, type: "number", class: ["btn-number"]},
+    { label: "6", value:6, type: "number", class: ["btn-number"]},
+    { label: "-", value:"-", type: "operator", class: ["btn-operator"]},
+    { label: "1", value:1, type: "number", class: ["btn-number"]},
+    { label: "2", value:2, type: "number", class: ["btn-number"]},
+    { label: "3", value:3, type: "number", class: ["btn-number"]},
+    { label: "+", value:"+", type: "operator", class: ["btn-operator"]},
+    { label: "0", value:0, type: "number", class:[ "btn-large",  "btn-number"]},
+    { label: ".", value:".", type: "number", class: ["btn-number"]},
+    { label: "=", value:"=", type: "number", class: ["btn-operator"] },
 ]
 function createKeyboard(buttons){
     const keyboard= document.getElementById("keyboard-container");
@@ -152,6 +152,9 @@ function createKeyboard(buttons){
     buttons.forEach((button)=>{
         const btn = document.createElement("button");
         btn.textContent = button.label;
+        if(button.class){
+            btn.classList.add(...button.class);
+        }
         btn.addEventListener("click", ()=> handleButtonClick(button.label));
         keyboard.appendChild(btn);
     });
@@ -173,11 +176,11 @@ const percentage = (firstValue, currentValue)=>Number(firstValue) * Number(curre
 
 //! Create buttons to tips.
 const buttonsTips =[
-    { label: "💸 TIPS", type: "mode", class: "btn-large" },
-    { label: "5%", type: "percentage" , value: 5},
-    { label: "10%", type: "percentage", value: 10 },
-    { label: "15%", type: "percentage", value: 15},
-    { label: "%", type: "percentage", value: null },
+    { label: "💸 TIPS", type: "mode", class: ["btn-large", "btn-mode"] },
+    { label: "5%", type: "percentage" , value: 5, class: ["btn-tip"]},
+    { label: "10%", type: "percentage", value: 10, class: ["btn-tip"]},
+    { label: "15%", type: "percentage", value: 15, class: ["btn-tip"]},
+    { label: "%", type: "percentage", value: null , class: ["btn-tip"]},
 ]
 function getTipFromLabel(label){
     return Number(label.replace("%", ""))/100;
@@ -231,6 +234,9 @@ function createKeyboardTips (buttonsTips){
     buttonsTips.forEach((buttonTip)=>{
         const btnTip = document.createElement("button");
         btnTip.textContent = buttonTip.label;
+        if(buttonTip.class){
+            btnTip.classList.add(...buttonTip.class);
+        }
         btnTip.addEventListener("click", ()=>handleButtonTipsClick(buttonTip.label));
         keyboardTips.appendChild(btnTip);
     })
