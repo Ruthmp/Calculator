@@ -67,22 +67,22 @@ It was created mainly as a practice project to improve JavaScript and CSS skills
 
 ### 🌈 Themes
 
-- Default Theme
+- **Default Theme**
 
 <img width="300" height="400" alt="Captura de pantalla 2025-09-12 a las 12 32 39" src="https://github.com/user-attachments/assets/2332e72f-36eb-4ea4-970e-466ba3e59d89" />
 
   
-- Green Theme
+- **Green Theme**
   
 <img width="300" height="400" alt="Captura de pantalla 2025-09-12 a las 12 33 02" src="https://github.com/user-attachments/assets/116cfd2b-56ac-4a0d-9d33-06fff7fedd66" />
 
   
-- Yellow Theme
+- **Yellow Theme**
   
 <img width="300" height="400" alt="Captura de pantalla 2025-09-12 a las 12 33 11" src="https://github.com/user-attachments/assets/8c2237b4-1d14-4635-814e-36e256486188" />
 
   
-- Pink Theme
+- **Pink Theme**
   
 <img width="300" height="400" alt="Captura de pantalla 2025-09-12 a las 12 33 22" src="https://github.com/user-attachments/assets/e666671a-da9f-4743-8dc0-2b7f40657a5e" />
 
