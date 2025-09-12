@@ -11,7 +11,7 @@ function updateScreen (data){
         const subtotalToShow = Number(tipData.subtotal)||Number(currentValue)||0;
         screen.innerHTML = `
         <p>Subtotal: ${subtotalToShow.toFixed(2)}</p>
-        <p>Propina: ${tipData.tip.toFixed(2)}</p>
+        <p>Tip: ${tipData.tip.toFixed(2)}</p>
         <hr>
         <p><strong>Total: ${tipData.total.toFixed(2)}</strong></p>`
     } else if (mode === "customTip"){
@@ -242,3 +242,31 @@ function createKeyboardTips (buttonsTips){
     })
 }
 createKeyboardTips(buttonsTips); 
+
+function setupThemeToggle(){
+    const controls = document.getElementById("theme-toggle");
+    if(!controls) return;
+
+    //create button
+    const themeModeBtn = document.createElement("button");
+    themeModeBtn.setAttribute("aria-label", "Change themes");
+    themeModeBtn.id = "theme-toggle-btn";
+    themeModeBtn.title = "Themes";
+
+    const themes= ["green", "yellow", "pink"]
+    let currentTheme = -1;
+
+    controls.appendChild(themeModeBtn);
+    themeModeBtn.innerHTML= '<i class="fa-solid fa-paint-brush"></i> Click me';
+    themeModeBtn.addEventListener("click", () =>{
+        currentTheme++
+
+        if(currentTheme>=themes.length){
+            currentTheme=-1;
+            document.documentElement.removeAttribute("data-theme");
+        } else {
+            document.documentElement.setAttribute("data-theme",  themes[currentTheme]);
+        }
+    })
+}
+setupThemeToggle();

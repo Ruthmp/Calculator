@@ -14,6 +14,33 @@
     --screen-text: #FFFFFF;
     --buttons-text: #000000;
 }
+[data-theme = "green"]{
+    --main-color: #2E3B36;       
+    --screen-color: #1B2B24;    
+    --numbers-color: #FFD966;    
+    --operations-color: #3ac9a8;  
+    --mode-color: #6EBF5F;        
+    --screen-text: #FFFFFF;
+    --buttons-text: #000000;
+}
+[data-theme = "yellow"]{
+    --main-color: #4A3C2F;       
+    --screen-color: #3A2E1F;     
+    --numbers-color: #FFD966;     
+    --operations-color: #FF8C00; 
+    --mode-color: #FFEB3B;        
+    --screen-text: #000000;
+    --buttons-text: #000000;
+}
+[data-theme = "pink"]{
+    --main-color: #4754B9;
+    --screen-color: #0F111B; 
+    --numbers-color: #89C4FC; 
+    --operations-color:#FFBD29; 
+    --mode-color: #FC4DED; 
+    --screen-text: #FFFFFF; 
+    --buttons-text: #000000;
+}
 /*Format text*/
 :root{
     --text-size: 30px;
@@ -31,6 +58,9 @@ main{
     min-height: 100vh;      
     margin: 0;
 }
+header{
+    display: block;
+}
 
 #title-calculator{
     text-align: center;
@@ -42,6 +72,18 @@ main{
     border-color: #0F111B;
     text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
     
+}
+#theme-toggle{
+    display: flex;
+    justify-content: center; 
+    margin-top: 2rem;
+}
+#theme-toggle button{
+    background-color: var(--mode-color);
+    border-radius: 15px;
+    border-color: var(--mode-color);
+    padding: 5px 10px;
+    font-size: 16px;
 }
 #calculator-container{
     background-color: var(--main-color);
@@ -63,12 +105,14 @@ main{
 #display-container{
     height: 12rem;
     background-color: var(--screen-color);
-    color: var(--screen-text);
+    color: var(--mode-color);
     font-size: 2.5rem;
     text-align: right;
     display: block;
     padding: 2%;
-    border-radius: 30px;
+    border-radius: 25px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
     font-family: 'Roboto Mono', monospace;
     box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1);
 }
@@ -163,6 +207,7 @@ button:hover {
         width: 95%;
         margin: 2rem auto;
         border-radius: 15px;
+        box-sizing: border-box;
         }
     
         #keyboard-container {
@@ -191,10 +236,12 @@ button:hover {
         #keyboard-container {
         grid-template-columns: repeat(4, minmax(2.5rem, 1fr));
         gap: 8px;
+        margin-left: 0.5rem;
         }
     
         #title-calculator {
         font-size: 1.5rem;
         }
+        
     }
     
